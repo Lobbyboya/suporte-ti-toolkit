@@ -1,65 +1,65 @@
-<img src="assets/banner.svg" width="100%" alt="Suporte TI Toolkit: diagnóstico, SQL e base de conhecimento. O mensageiro Lobbyboy pisca e faz sinal de paz.">
+<img src="assets/banner.svg" width="100%" alt="IT Support Toolkit: diagnostics, SQL and knowledge base. The Lobbyboy bellhop winks and makes a peace sign.">
 
-# Suporte TI Toolkit
+# IT Support Toolkit
 
-Scripts de diagnóstico, consultas SQL e guias para os chamados mais comuns de Suporte N1 / Help Desk.
+Diagnostic scripts, SQL queries and guides for the most common Tier 1 / Help Desk tickets.
 
-## Qual é o chamado?
+## What's the ticket?
 
-| O usuário diz | Comece por |
+| The user says | Start with |
 |---|---|
-| "Minha internet caiu" | [Guia de rede](kb/001-sem-internet.md) |
-| "Mando imprimir e não sai nada" | [Guia da impressora](kb/002-impressora-nao-imprime.md) |
-| "Meu computador está lento" | [Guia de lentidão](kb/003-computador-lento.md) |
-| "O produto não passa no caixa" | [Consultas SQL](sql/consultas.sql) |
+| "My internet is down" | [Network guide](kb/001-no-internet.md) |
+| "I hit print and nothing comes out" | [Printer guide](kb/002-printer-not-printing.md) |
+| "My computer is slow" | [Slow computer guide](kb/003-slow-computer.md) |
+| "The item won't go through checkout" | [SQL queries](sql/queries.sql) |
 
 ## Scripts
 
-Só leem informações da máquina, sem mudar nenhuma configuração.
+They only read information from the machine and never change its settings.
 
-**Windows: rede.** Testa placa, gateway, DNS e internet, e aponta a primeira etapa que falha.
+**Windows: network.** Tests the adapter, gateway, DNS and internet, and shows which step fails first.
 
 ```powershell
-.\windows\diagnostico-rede.ps1
+.\windows\network-diagnostics.ps1
 ```
 
 ```text
-[ OK  ] Placa de rede: Ethernet com IP 192.168.1.2
-[ OK  ] Gateway: 192.168.1.1 responde
-[ OK  ] DNS: www.microsoft.com resolve para 23.194.182.92
-[ OK  ] Internet: conexao HTTPS com www.microsoft.com aberta
+[ OK  ] Network adapter: Ethernet with IP 192.168.1.2
+[ OK  ] Gateway: 192.168.1.1 responds
+[ OK  ] DNS: www.microsoft.com resolves to 23.194.182.92
+[ OK  ] Internet: HTTPS connection to www.microsoft.com works
 
-Resultado: rede funcionando nas quatro etapas.
+Result: network working at all four steps.
 ```
 
-**Windows: resumo da máquina.** Mostra sistema, tempo ligado, memória, discos e processos mais pesados. Com `-Salvar`, grava um arquivo para anexar ao chamado.
+**Windows: machine summary.** Shows the system, uptime, memory, disks and heaviest processes. With `-Save`, it writes a file to attach to the ticket.
 
 ```powershell
-.\windows\resumo-maquina.ps1 -Salvar C:\Temp\resumo.txt
+.\windows\machine-summary.ps1 -Save C:\Temp\summary.txt
 ```
 
-**Linux.** Confere disco, memória, gateway, DNS e internet.
+**Linux.** Checks disk, memory, gateway, DNS and internet.
 
 ```bash
-./linux/diagnostico.sh
+./linux/diagnostics.sh
 ```
 
-## Consultas SQL
+## SQL queries
 
-Cinco consultas de conferência para um ERP de varejo: cadastro incompleto, código de barras duplicado, estoque negativo, diferença no fechamento de caixa e resumo do dia por forma de pagamento.
+Five check queries for a retail ERP: incomplete product records, duplicate barcodes, negative stock, register closing differences and a daily summary by payment method.
 
-O [banco de exemplo](sql/esquema.sql) é **fictício** e não reproduz nenhum sistema real. Para rodar tudo em memória, com Node.js 22.5 ou mais novo:
+The [sample database](sql/schema.sql) is **fictional** and does not reproduce any real system. To run everything in memory, with Node.js 22.5 or newer:
 
 ```bash
-node sql/testar.js
+node sql/test.js
 ```
 
-## Como foi testado
+## How it was tested
 
-- **PowerShell:** Windows 11, no Windows PowerShell 5.1 e no PowerShell 7.
-- **Bash:** Omarchy (Arch Linux).
-- **SQL:** SQLite em memória.
+- **PowerShell:** run on Windows 11, in Windows PowerShell 5.1 and PowerShell 7, before the translation to English. The English version has only been run against simulated Windows data.
+- **Bash:** run on Omarchy (Arch Linux).
+- **SQL:** run on in-memory SQLite.
 
-## Licença
+## License
 
 [MIT](LICENSE)
