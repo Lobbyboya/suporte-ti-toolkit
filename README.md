@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" width="100%" alt="IT Support Toolkit: diagnostics, SQL and knowledge base. The Lobbyboy bellhop winks and makes a peace sign.">
+<img src="assets/hotel-banner.svg" width="100%" alt="IT Support Toolkit: scripts, SQL and guides for common tickets.">
 
 # IT Support Toolkit
 
