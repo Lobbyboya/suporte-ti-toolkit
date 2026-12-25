@@ -22,8 +22,10 @@ fi
 printf 'Kernel    : %s\n' "$(uname -r)"
 printf 'Ligado ha : %s\n\n' "$(uptime -p 2>/dev/null || uptime)"
 
-# Disco: qualquer particao com 90% ou mais de uso
-cheias=$(df -P -x tmpfs -x devtmpfs 2>/dev/null | awk 'NR > 1 && $5 + 0 >= 90 { printf "%s (%s) ", $6, $5 }')
+# Disco: qualquer particao com 90% ou mais de uso.
+# Ignora imagens somente leitura (AppImage, snap, ISO), que sempre aparecem com 100%.
+cheias=$(df -PT -x tmpfs -x devtmpfs -x efivarfs -x squashfs -x iso9660 -x udf 2>/dev/null |
+  awk 'NR > 1 && $2 !~ /^fuse\..*AppImage$/ && $7 !~ /^\/tmp\/\.mount_/ && $6 + 0 >= 90 { printf "%s (%s) ", $7, $6 }')
 if [ -n "$cheias" ]; then
   falha "Disco" "particoes com 90% ou mais de uso: $cheias" "logs em /var/log, cache de pacotes e arquivos grandes (du -xh / | sort -h | tail)"
 else
